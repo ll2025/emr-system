@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Queue Dashboard - EyeCare EHR</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header class="navigationBar">
+            <div class="navigationBarLSide">
+                <h2 class="titleEHR">EyeCare EHR</h2>
+                <ul class="navTabs">
+                    <li><a href="dashboard.html" class="active">Queue Dashboard</a></li>
+                    <li><a href="checkin.html">Patient Check-In</a></li>
+                    <li><a href="chart.html">Patient Database</a></li>
+                    <li><a href="examination.html">Examination</a></li>
+                    <li><a href="index.html">Log Out</a></li>
+                </ul>
+            </div>
+
+            <div class="navigationBarRSide">
+                <div class="navBarInfoGroup">
+                    <label for="clinicLocationSelect">Location</label>
+                    <select id="clinicLocationSelect">
+                        <option value="Main Clinic" selected>Main Clinic</option>
+                    </select>
+                </div>
+                <div class="navBarInfoGroup">
+                    <label for="dashboardDatePicker">Schedule Date</label>
+                    <input id="dashboardDatePicker" type="date" value="2026-12-01" />
+                </div>
+                <button type="button" class="button grayButton buttonFunc">Today</button>
+                <div id="sessionBanner" class="signinWho">Signed In: Staff</div>
+            </div>
+        </header>
+
+        <main class="mainScreenBody">
+            <div class="countsAndQueue">
+                <div class="countsStack">
+                    <div class="countBlock emBlock">
+                        <div class="countBlockLabel">Emergency</div>
+                        <div class="countBlockVal">2</div>
+                    </div>
+                    <div class="countBlock">
+                        <div class="countBlockLabel">Checked In</div>
+                        <div class="countBlockVal">5</div>
+                    </div>
+                    <div class="countBlock">
+                        <div class="countBlockLabel">Awaiting Arrival</div>
+                        <div class="countBlockVal">2</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="sectionHeader">
+                        <h3 class="sectionLabel">Patient Queue</h3>
+                        <a href="checkin.html" class="button greenButton buttonFunc">+ New Check-In</a>
+                    </div>
+
+                    <div class="filterBar">
+                        <div class="responseGroup genBubbleGrouping">
+                            <label for="filterProvider">Provider</label>
+                            <select id="filterProvider">
+                                <option value="">All Providers</option>
+                                <option value="Anshu Chandra">Anshu Chandra</option>
+                                <option value="Johanna Smith">Johanna Smith</option>
+                                <option value="Richard Roe">Richard Roe</option>
+                                <option value="Mary Smith">Mary Smith</option>
+                                <option value="Jean Roe">Jean Roe</option>
+                                <option value="Ruth Roe">Ruth Roe</option>
+                                <option value="David Smith">David Smith</option>
+                            </select>
+                        </div>
+                        <div class="responseGroup genBubbleGrouping">
+                            <label for="filterStatus">Queue Status</label>
+                            <select id="filterStatus">
+                                <option value="">All Statuses</option>
+                                <option value="checkedIn">checkedIn</option>
+                                <option value="Waiting">Waiting</option>
+                                <option value="In Exam">In Exam</option>
+                                <option value="Completed">Completed</option>
+                                <option value="No-Show">No-Show</option>
+                            </select>
+                        </div>
+                        <div class="responseGroup genBubbleGrouping">
+                            <label for="filterCategory">Visit Category</label>
+                            <select id="filterCategory">
+                                <option value="">All Categories</option>
+                                <option value="GENERAL">General / Follow-Up</option>
+                                <option value="PEDIATRIC">Pediatric / School</option>
+                                <option value="EMERGENCY_NICU_ROP">Emergency / NICU / ROP</option>
+                            </select>
+                        </div>
+                        <div class="responseGroup genBubbleGrouping">
+                            <label for="filterSearch">Search Patient or MRN</label>
+                            <input id="filterSearch" type="text"/>
+                        </div>
+                    </div>
+
+                    <div class="queueTableScroll">
+                        <table class="queueTable">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>MRN</th>
+                                    <th>Patient</th>
+                                    <th>Classification</th>
+                                    <th>Provider</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="queueTableBody">
+                                <tr>
+                                    <td><strong>08:00</strong></td>
+                                    <td>MRN-1004</td>
+                                    <td><strong>Jim Doe</strong></td>
+                                    <td><span class="classificationBox classificationEm">In-Patient Consult: NICU</span></td>
+                                    <td>Mary Smith</td>
+                                    <td><span class="patientStatus inExam">In Exam</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>09:00</strong></td>
+                                    <td>MRN-1001</td>
+                                    <td><strong>Jane Doe</strong></td>
+                                    <td><span class="classificationBox classificationGen">Follow Ups (FU)</span></td>
+                                    <td>Anshu Chandra</td>
+                                    <td><span class="patientStatus checkedIn">checkedIn</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>10:00</strong></td>
+                                    <td>MRN-1006</td>
+                                    <td><strong>James Doe</strong></td>
+                                    <td><span class="classificationBox classificationGen">New Patient</span></td>
+                                    <td>Ruth Roe</td>
+                                    <td><span class="patientStatus waiting">Waiting</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>10:15</strong></td>
+                                    <td>MRN-1002</td>
+                                    <td><strong>John Doe</strong></td>
+                                    <td><span class="classificationBox classificationEm">Emergency</span></td>
+                                    <td>Johanna Smith</td>
+                                    <td><span class="patientStatus inExam">In Exam</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>11:15</strong></td>
+                                    <td>MRN-1003</td>
+                                    <td><strong>Jack Doe</strong></td>
+                                    <td><span class="classificationBox classificationPed">School Screening</span></td>
+                                    <td>Richard Roe</td>
+                                    <td><span class="patientStatus checkedIn">checkedIn</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>13:30</strong></td>
+                                    <td>MRN-1005</td>
+                                    <td><strong>Jillian Doe</strong></td>
+                                    <td><span class="classificationBox classificationPed">Pediatric Screening: Maternity</span></td>
+                                    <td>Jean Roe</td>
+                                    <td><span class="patientStatus checkedIn">checkedIn</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>14:45</strong></td>
+                                    <td>MRN-1007</td>
+                                    <td><strong>Jessica Doe</strong></td>
+                                    <td><span class="classificationBox classificationGen">Follow Ups (FU)</span></td>
+                                    <td>David Smith</td>
+                                    <td><span class="patientStatus waiting">Waiting</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="sectionHeader">
+                    <h3 class="sectionLabel">Provider Timetables</h3>
+                </div>
+                <div class="timetableScroll">
+                    <table class="timetable">
+                        <thead id="providerTimetablesHead">
+                            <tr>
+                                <th class="timetableHeaders">Time</th>
+                                <th title="Anshu Chandra">Anshu Chandra</th>
+                                <th title="Johanna Smith">Johanna Smith</th>
+                                <th title="Richard Roe">Richard Roe</th>
+                                <th title="Mary Smith">Mary Smith</th>
+                                <th title="Jean Roe">Jean Roe</th>
+                                <th title="Ruth Roe">Ruth Roe</th>
+                                <th title="David Smith">David Smith</th>
+                            </tr>
+                            <tr class="providerStatRow">
+                                <th class="timetableHeaders providerStatusCell">In Office</th>
+                                <td><span class="providerStatus in">In Office</span></td>
+                                <td><span class="providerStatus in">In Office</span></td>
+                                <td><span class="providerStatus in">In Office</span></td>
+                                <td><span class="providerStatus in">In Office</span></td>
+                                <td><span class="providerStatus in">In Office</span></td>
+                                <td><span class="providerStatus out">Out</span></td>
+                                <td><span class="providerStatus out">Out</span></td>
+                            </tr>
+                        </thead>
+                        <tbody id="providerTimetablesBody">
+                            <tr>
+                                <td class="timetableCell">08:00</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td>
+                                    <div class="appointmentBubble emergency" title="08:00 · Jim Doe (MRN-1004) - In-Patient Consult: NICU">
+                                        <span class="appointmentBubbleName">Jim Doe</span>
+                                        <span class="appointmentBubbleDescrip">08:00 · MRN-1004 · In-Patient Consult: NICU</span>
+                                    </div>
+                                </td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">08:15</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">08:30</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">08:45</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">09:00</td>
+                                <td>
+                                    <div class="appointmentBubble" title="09:00 · Jane Doe (MRN-1001) - Follow Ups (FU)">
+                                        <span class="appointmentBubbleName">Jane Doe</span>
+                                        <span class="appointmentBubbleDescrip">09:00 · MRN-1001 · Follow Ups (FU)</span>
+                                    </div>
+                                </td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">09:15</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">09:30</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">09:45</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">10:00</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">10:15</td>
+                                <td class="openSlot">—</td>
+                                <td>
+                                    <div class="appointmentBubble emergency" title="10:15 · John Doe (MRN-1002) - Emergency">
+                                        <span class="appointmentBubbleName">John Doe</span>
+                                        <span class="appointmentBubbleDescrip">10:15 · MRN-1002 · Emergency</span>
+                                    </div>
+                                </td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">10:30</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">10:45</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">11:00</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">11:15</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td>
+                                    <div class="appointmentBubble" title="11:15 · Jack Doe (MRN-1003) - School Screening">
+                                        <span class="appointmentBubbleName">Jack Doe</span>
+                                        <span class="appointmentBubbleDescrip">11:15 · MRN-1003 · School Screening</span>
+                                    </div>
+                                </td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">11:30</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">11:45</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">12:00</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">12:15</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">12:30</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">12:45</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">13:00</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">13:15</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">13:30</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td>
+                                    <div class="appointmentBubble" title="13:30 · Jillian Doe (MRN-1005) - Pediatric Screening: Maternity">
+                                        <span class="appointmentBubbleName">Jillian Doe</span>
+                                        <span class="appointmentBubbleDescrip">13:30 · MRN-1005 · Pediatric Screening: Maternity</span>
+                                    </div>
+                                </td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">13:45</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                            <tr>
+                                <td class="timetableCell">14:00</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                                <td class="openSlot">—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>
