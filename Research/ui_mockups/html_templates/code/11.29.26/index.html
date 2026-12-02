@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>EyeCare EHR - Sign In</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body class="loginPage">
+        <div class="loginPageBox">
+            <h1>EyeCare EHR</h1>
+
+            <div id="welcomeStep">
+                <button type="button" class="loginButtons" onclick="goToLoginPage()">
+                    Login
+                </button>
+            </div>
+
+            <form id="loginForm" class="isHidden" onsubmit="handleLogin(event)">
+                <div class="responseGroup">
+                    <label for="username">Username</label>
+                    <input
+                        id="username"
+                        type="text"
+                        placeholder="Enter username"
+                        required
+                    />
+                </div>
+
+                <div class="responseGroup">
+                    <label for="password">Password</label>
+                    <input
+                        id="password"
+                        type="password"
+                        placeholder="Enter password"
+                        required
+                    />
+                </div>
+
+                <p id="loginError" class="loginPageErr isHidden">
+                    Please enter both a username and password.
+                </p>
+
+                <button type="submit" class="button buttonSelected">
+                    Sign In to Dashboard
+                </button>
+            </form>
+        </div>
+
+        <script>
+            const welcomeStep = document.getElementById("welcomeStep");
+            const loginForm = document.getElementById("loginForm");
+            const loginError = document.getElementById("loginError");
+            const usernameInput = document.getElementById("username");
+
+            function renderView() {
+                const isSignInPage = window.location.hash === "#signin";
+
+                welcomeStep.classList.toggle("isHidden", isSignInPage);
+                loginForm.classList.toggle("isHidden", !isSignInPage);
+                loginError.classList.add("isHidden");
+
+                if (isSignInPage) {
+                    usernameInput.focus();
+                }
+            }
+
+            function goToLoginPage() {
+                window.location.hash = "signin";
+            }
+
+            function handleLogin(event) {
+                event.preventDefault();
+                const username = usernameInput.value.trim();
+                const password = document.getElementById("password").value.trim();
+
+                if (!username || !password) {
+                    loginError.classList.remove("isHidden");
+                    return;
+                }
+
+                try {
+                    sessionStorage.setItem(
+                        "ehr_session",
+                        JSON.stringify({
+                            user: username,
+                            sessionId: `SES-${Date.now().toString(36).toUpperCase()}`
+                        })
+                    );
+                } catch (_) {}
+
+                window.location.href = "dashboard.html";
+            }
+
+            window.addEventListener("hashchange", renderView);
+            renderView();
+        </script>
+    </body>
+</html>
