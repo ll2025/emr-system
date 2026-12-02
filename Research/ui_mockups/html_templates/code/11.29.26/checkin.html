@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Patient Check-In - EyeCare EHR</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header class="navigationBar">
+            <div class="navigationBarLSide">
+                <h2 class="titleEHR">EyeCare EHR</h2>
+                <ul class="navTabs">
+                    <li><a href="dashboard.html">Queue Dashboard</a></li>
+                    <li><a href="checkin.html" class="active">Patient Check-In</a></li>
+                    <li><a href="chart.html">Patient Database</a></li>
+                    <li><a href="examination.html">Examination</a></li>
+                    <li><a href="index.html">Log Out</a></li>
+                </ul>
+            </div>
+
+            <div class="navigationBarRSide">
+                <div class="navBarInfoGroup">
+                    <label for="clinicLocationSelect">Clinic Location</label>
+                    <select id="clinicLocationSelect">
+                        <option value="Main Clinic" selected>Main Clinic</option>
+                    </select>
+                </div>
+                <div id="sessionBanner" class="signinWho">Signed In: Staff</div>
+            </div>
+        </header>
+
+        <main class="mainScreenBody">
+            <div class="section">
+                <h3 class="sectionLabel">Visit Type</h3>
+                <p></p>
+                <div class="scenarioCheckIns">
+                    <button type="button" id="scenNewWalkIn" class="scenarioButton active" onclick="selectTab('new')">
+                        <div class="scenarioLabel">New Patient (Walk-In)</div>
+                    </button>
+
+                    <button type="button" id="scenFutureFu" class="scenarioButton" onclick="selectTab('followup')">
+                        <div class="scenarioLabel">Follow-Up (Schedule Future)</div>
+                    </button>
+
+                    <button type="button" id="scenCurrentWalkIn" class="scenarioButton" onclick="selectTab('current')">
+                        <div class="scenarioLabel">Current Patient (Walk-In)</div>
+                    </button>
+                </div>
+
+                <div class="demographicsSection">
+                    <label class="secondaryLabel">Take Demographics?</label>
+                    <div class="choiceDemographics noMarginBot">
+                        <button type="button" id="btnDemoYes" class="choiceDemographicsBut active">Yes</button>
+                        <button type="button" id="btnDemoNo" class="choiceDemographicsBut">No</button>
+                    </div>
+                </div>
+
+                
+                <div id="noDemoBox" class="isHiddenView">
+                    <div class="chunkResponse3">
+                        <div class="responseGroup">
+                            <label for="fastFirstName">First Name</label>
+                            <input id="fastFirstName" type="text"/>
+                        </div>
+                        <div class="responseGroup">
+                            <label for="fastLastName">Last Name</label>
+                            <input id="fastLastName" type="text"/>
+                        </div>
+                        <div class="responseGroup">
+                            <label for="fastClassification">Classification</label>
+                            <select id="fastClassification">
+                                <option value="Follow Ups (FU)">Follow Ups (FU)</option>
+                                <option value="New Patient" selected>New Patient</option>
+                                <option value="Emergency">Emergency</option>
+                                <option value="In-Patient Consult: NICU">In-Patient Consult: NICU</option>
+                                <option value="In-Patient Consult: Homme (M)">In-Patient Consult: Homme (M)</option>
+                                <option value="In-Patient Consult: Femme (F)">In-Patient Consult: Femme (F)</option>
+                                <option value="In-Patient Consult: Pediatric">In-Patient Consult: Pediatric</option>
+                                <option value="In-Patient Consult: Maternity">In-Patient Consult: Maternity</option>
+                                <option value="Pediatric Screening: Gros Salle">Pediatric Screening: Gros Salle</option>
+                                <option value="Pediatric Screening: Maternity">Pediatric Screening: Maternity</option>
+                                <option value="School Screening">School Screening</option>
+                                <option value="No Exam- FU">No Exam- FU</option>
+                                <option value="No Exam- New Patient">No Exam- New Patient</option>
+                                <option value="No Exam - Consult">No Exam - Consult</option>
+                                <option value="No Exam - Lunette Vendre">No Exam - Lunette Vendre</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="fastSchoolRow" class="grid-2 isHiddenView">
+                        <div class="responseGroup">
+                            <label for="fastSchool">School Name</label>
+                            <input id="fastSchool" type="text"/>
+                        </div>
+                        <div class="responseGroup">
+                            <label for="fastGrade">Grade</label>
+                            <input id="fastGrade" type="text"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="yesDemoBox">
+                    <div id="lookupBox" class="isHiddenView">
+                        <h4>Find Existing Patient</h4>
+                        <div class="chunkResponse3">
+                            <div class="responseGroup">
+                                <label for="lookupMrn">MRN</label>
+                                <input id="lookupMrn" type="text"/>
+                            </div>
+                            <div class="responseGroup">
+                                <label for="lookupLastName">Last Name</label>
+                                <input id="lookupLastName" type="text"/>
+                            </div>
+                            <div class="responseGroup">
+                                <label for="lookupFirstName">First Name</label>
+                                <input id="lookupFirstName" type="text"/>
+                            </div>
+                        </div>
+                        <div class="chunkResponse3">
+                            <div class="responseGroup">
+                                <label for="lookupDob">DOB</label>
+                                <input id="lookupDob" type="text"/>
+                            </div>
+                            <div class="responseGroup">
+                                <label for="lookupPhone">Phone Number</label>
+                                <input id="lookupPhone" type="text"/>
+                            </div>
+                            <div class="responseGroup">
+                                <label for="lookupAddress">Address</label>
+                                <input id="lookupAddress" type="text"/>
+                            </div>
+                        </div>
+                        <div id="lookupResultsBox"></div>
+                    </div>
+
+                    <h4 class="sectionHeadingResponse">Demographics &amp; Visit Details</h4>
+                    <div class="chunkResponse4">
+                        <div class="responseGroup">
+                            <label for="demoFirstName">First Name</label>
+                            <input id="demoFirstName" type="text"/>
+                        </div>
+                        <div class="responseGroup">
+                            <label for="demoLastName">Last Name</label>
+                            <input id="demoLastName" type="text"/>
+                        </div>
+                        <div class="responseGroup">
+                            <label for="demoMrn">MRN</label>
+                            <input id="demoMrn" type="text"/>
+                        </div>
+                        <div class="responseGroup">
+                            <label for="demoDob">DOB</label>
+                            <input id="demoDob" type="text"/>
+                        </div>
+                    </div>
+                    <div class="chunkResponse3">
+                        <div class="responseGroup">
+                            <label for="demoPhone">Phone Number</label>
+                            <input id="demoPhone" type="text"/>
+                        </div>
+                        <div class="responseGroup">
+                            <label for="demoAddress">Address</label>
+                            <input id="demoAddress" type="text"/>
+                        </div>
+                        <div class="responseGroup">
+                            <label for="demoAllergies">Allergies</label>
+                            <input id="demoAllergies" type="text"/>
+                        </div>
+                    </div>
+                    <div id="walkInFieldsRow" class="grid-2">
+                        <div class="responseGroup">
+                            <label for="demoClassification">Classification</label>
+                            <select id="demoClassification">
+                                <option value="Follow Ups (FU)">Follow Ups (FU)</option>
+                                <option value="New Patient" selected>New Patient</option>
+                                <option value="Emergency">Emergency</option>
+                                <option value="In-Patient Consult: NICU">In-Patient Consult: NICU</option>
+                                <option value="In-Patient Consult: Homme (M)">In-Patient Consult: Homme (M)</option>
+                                <option value="In-Patient Consult: Femme (F)">In-Patient Consult: Femme (F)</option>
+                                <option value="In-Patient Consult: Pediatric">In-Patient Consult: Pediatric</option>
+                                <option value="In-Patient Consult: Maternity">In-Patient Consult: Maternity</option>
+                                <option value="Pediatric Screening: Gros Salle">Pediatric Screening: Gros Salle</option>
+                                <option value="Pediatric Screening: Maternity">Pediatric Screening: Maternity</option>
+                                <option value="School Screening">School Screening</option>
+                                <option value="No Exam- FU">No Exam- FU</option>
+                                <option value="No Exam- New Patient">No Exam- New Patient</option>
+                                <option value="No Exam - Consult">No Exam - Consult</option>
+                                <option value="No Exam - Lunette Vendre">No Exam - Lunette Vendre</option>
+                            </select>
+                        </div>
+                        <div class="responseGroup">
+                            <label for="demoDate">Visit Date</label>
+                            <input id="demoDate" type="date" value="2026-12-01" />
+                        </div>
+                    </div>
+                    <div id="futureFuFieldsRow" class="chunkResponse3 isHiddenView">
+                        <div class="responseGroup">
+                            <label for="fuTodayProvider">Provider Seen Today</label>
+                            <select id="fuTodayProvider">
+                                <option value="Anshu Chandra" selected>Anshu Chandra</option>
+                                <option value="Johanna Smith">Johanna Smith</option>
+                                <option value="Richard Roe">Richard Roe</option>
+                            </select>
+                        </div>
+                        <div class="responseGroup">
+                            <label for="fuDate">Future Appointment Date</label>
+                            <input id="fuDate" type="date" value="2026-12-05" />
+                        </div>
+                        <div class="responseGroup">
+                            <label for="fuTime">Future Time</label>
+                            <select id="fuTime">
+                                <option value="08:00 AM">08:00 AM</option>
+                                <option value="09:00 AM" selected>09:00 AM</option>
+                                <option value="09:30 AM">09:30 AM</option>
+                                <option value="10:15 AM">10:15 AM</option>
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="11:30 AM">11:30 AM</option>
+                                <option value="01:30 PM">01:30 PM</option>
+                                <option value="03:00 PM">03:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="demoSchoolRow" class="grid-2 isHiddenView">
+                        <div class="responseGroup">
+                            <label for="demoSchool">School Name</label>
+                            <input id="demoSchool" type="text"/>
+                        </div>
+                        <div class="responseGroup">
+                            <label for="demoGrade">Grade</label>
+                            <input id="demoGrade" type="text"/>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="sectionHeadingProviderStatus">Provider Assignment &amp; In-Office Staff</h4>
+                <div id="staffRosterContainer" class="staff-roster-bar">
+                    <span class="providerInOfficeBox">
+                        <span>✓ In Office:</span>
+                        <strong>Anshu Chandra</strong>
+                    </span>
+                    <span class="providerInOfficeBox">
+                        <span>✓ In Office:</span>
+                        <strong>Johanna Smith</strong>
+                    </span>
+                    <span class="providerInOfficeBox ooo">
+                        <span>✕ Out of Office:</span>
+                        <strong>Richard Roe</strong>
+                    </span>
+                </div>
+
+                <div class="queueBox">
+                    <div class="responseGroup noMarginBot">
+                        <label for="queueAssignMode">Assignment Mode</label>
+                        <select id="queueAssignMode">
+                            <option value="randomize" selected>Randomize (In-Office Staff)</option>
+                            <option value="manual">Non-Randomize (Choose Provider)</option>
+                        </select>
+                    </div>
+
+                    <div class="responseGroup noMarginBot">
+                        <label for="assignedProviderSelect">Provider</label>
+                        <select id="assignedProviderSelect" disabled>
+                            <option value="Anshu Chandra" selected>Anshu Chandra</option>
+                            <option value="Johanna Smith">Johanna Smith</option>
+                            <option value="Richard Roe">Richard Roe</option>
+                        </select>
+                    </div>
+
+                    <div class="ticketIssueQueue">
+                        <button type="button" id="primarySubmitBtn" class="button greenButton">
+                            Add to Queue &amp; Issue Ticket
+                        </button>
+                    </div>
+                </div>
+
+                <div id="ticketOutput" class="ticket-banner isHiddenView"></div>
+                <div id="actionStatusMsg" class="status-msg-text"></div>
+            </div>
+
+            <div class="section">
+                <h3 class="sectionLabel">Scheduled Future Follow-Ups</h3>
+                <table class="futureApptTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Patient (MRN)</th>
+                            <th>Assigned Provider</th>
+                            <th>Classification</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="followUpTableBody">
+                        <tr>
+                            <td>2026-12-05</td>
+                            <td>09:00 AM</td>
+                            <td><strong>Jane Doe</strong> (MRN-1001)</td>
+                            <td>Johanna Smith</td>
+                            <td><span class="classificationBox classificationGen">Follow Ups (FU)</span></td>
+                            <td><span class="badge notCheckedIn">Not Checked In</span></td>
+                        </tr>
+                        <tr>
+                            <td>2026-12-08</td>
+                            <td>10:15 AM</td>
+                            <td><strong>John Doe</strong> (MRN-1002)</td>
+                            <td>Anshu Chandra</td>
+                            <td><span class="classificationBox classificationGen">Follow Ups (FU)</span></td>
+                            <td><span class="badge notCheckedIn">Not Checked In</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <script>
+            // Simple tab switcher for New Patient, Follow-Up, and Current Patient
+            function selectTab(tab) {
+                const newBtn = document.getElementById("scenNewWalkIn");
+                const fuBtn = document.getElementById("scenFutureFu");
+                const curBtn = document.getElementById("scenCurrentWalkIn");
+
+                const lookupBox = document.getElementById("lookupBox");
+                const walkInRow = document.getElementById("walkInFieldsRow");
+                const futureRow = document.getElementById("futureFuFieldsRow");
+                const submitBtn = document.getElementById("primarySubmitBtn");
+
+                newBtn.classList.remove("active");
+                fuBtn.classList.remove("active");
+                curBtn.classList.remove("active");
+
+                if(tab === "followup") {
+                    fuBtn.classList.add("active");
+                    lookupBox.classList.remove("isHiddenView");
+                    walkInRow.classList.add("isHiddenView");
+                    futureRow.classList.remove("isHiddenView");
+                    submitBtn.textContent = "Schedule Follow-Up";
+                } 
+                else if(tab === "current") {
+                    curBtn.classList.add("active");
+                    lookupBox.classList.remove("isHiddenView");
+                    walkInRow.classList.remove("isHiddenView");
+                    futureRow.classList.add("isHiddenView");
+                    submitBtn.textContent = "Add to Queue & Issue Ticket";
+                } 
+                else {
+                    newBtn.classList.add("active");
+                    lookupBox.classList.add("isHiddenView");
+                    walkInRow.classList.remove("isHiddenView");
+                    futureRow.classList.add("isHiddenView");
+                    submitBtn.textContent = "Add to Queue & Issue Ticket";
+                }
+            }
+        </script>
+    </body>
+</html>
