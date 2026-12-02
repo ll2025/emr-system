@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Patient Chart - EyeCare EHR</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <header class="navigationBar">
+            <div class="navigationBarLSide">
+                <h2 class="titleEHR">EyeCare EHR</h2>
+                <ul class="navTabs">
+                    <li><a href="dashboard.html">Queue Dashboard</a></li>
+                    <li><a href="checkin.html">Patient Check-In</a></li>
+                    <li><a href="chart.html" class="active">Patient Database</a></li>
+                    <li><a href="examination.html">Examination</a></li>
+                    <li><a href="index.html">Log Out</a></li>
+                </ul>
+            </div>
+
+            <div class="navigationBarRSide">
+                <div class="navBarInfoGroup">
+                    <label for="clinicLocationSelect">Clinic Location</label>
+                    <select id="clinicLocationSelect">
+                        <option value="Main Clinic" selected>Main Clinic</option>
+                    </select>
+                </div>
+                <div id="sessionBanner" class="signinWho">Signed In: Staff</div>
+            </div>
+        </header>
+
+        <main class="mainScreenBody">
+            <div class="section">
+                <div class="sectionHeader">
+                    <h3 class="sectionLabel">Find Patient</h3>
+                    <div class="buttonFunc">
+                        <button type="button" class="button buttonFunc grayButton">Clear Search</button>
+                    </div>
+                </div>
+
+                <div class="searchOptions">
+                    <div class="responseGroup noMarginBot">
+                        <label for="searchFirstName">First Name</label>
+                        <input id="searchFirstName" type="text"/>
+                    </div>
+                    <div class="responseGroup noMarginBot">
+                        <label for="searchLastName">Last Name</label>
+                        <input id="searchLastName" type="text"/>
+                    </div>
+                    <div class="responseGroup noMarginBot">
+                        <label for="searchDob">DOB</label>
+                        <input id="searchDob" type="text"/>
+                    </div>
+                    <div class="responseGroup noMarginBot">
+                        <label for="searchAddress">Address</label>
+                        <input id="searchAddress" type="text"/>
+                    </div>
+                    <div class="responseGroup noMarginBot">
+                        <label for="searchPhone">Phone Number</label>
+                        <input id="searchPhone" type="text"/>
+                    </div>
+                    <div class="responseGroup noMarginBot">
+                        <label for="searchMrn">MRN</label>
+                        <input id="searchMrn" type="text"/>
+                    </div>
+                </div>
+
+                <div class="chunkResponse2 searchFilters">
+                    <div class="responseGroup noMarginBot">
+                        <label for="filterClassification">Classification</label>
+                        <select id="filterClassification">
+                            <option value="">All Classifications</option>
+                            <option value="Follow Ups (FU)">Follow Ups (FU)</option>
+                            <option value="Emergency">Emergency</option>
+                            <option value="School Screening">School Screening</option>
+                            <option value="In-Patient Consult: NICU">In-Patient Consult: NICU</option>
+                            <option value="Pediatric Screening: Maternity">Pediatric Screening: Maternity</option>
+                        </select>
+                    </div>
+                    <div class="responseGroup noMarginBot">
+                        <label for="filterProvider">Provider</label>
+                        <select id="filterProvider">
+                            <option value="">All Providers</option>
+                            <option value="Anshu Chandra">Anshu Chandra</option>
+                            <option value="Johanna Smith">Johanna Smith</option>
+                            <option value="Richard Roe">Richard Roe</option>
+                        </select>
+                    </div>
+                </div>
+
+                <table class="futureApptTable">
+                    <thead>
+                        <tr>
+                            <th>MRN</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>DOB</th>
+                            <th>Phone Number</th>
+                            <th>Address</th>
+                            <th>Last Classification</th>
+                            <th>Allergies</th>
+                        </tr>
+                    </thead>
+                    <tbody id="chartSearchResultsBody">
+                        <tr class="clickRowSelection selectedRow" onclick="openChartMockup('Jane Doe (MRN-1001)')">
+                            <td><strong>MRN-1001</strong></td>
+                            <td>Jane</td>
+                            <td>Doe</td>
+                            <td>04/12/1988</td>
+                            <td>(518) 555-0142</td>
+                            <td>121 Rue des Miracles, Port-au-Prince, Haiti 12345</td>
+                            <td><span class="classificationBox classificationGen">Follow Ups (FU)</span></td>
+                            <td>Penicillin, Sulfas</td>
+                        </tr>
+                        <tr class="clickRowSelection" onclick="openChartMockup('John Doe (MRN-1002)')">
+                            <td><strong>MRN-1002</strong></td>
+                            <td>John</td>
+                            <td>Doe</td>
+                            <td>09/23/1975</td>
+                            <td>(518) 555-0198</td>
+                            <td>122 Rue des Miracles, Port-au-Prince, Haiti 12345</td>
+                            <td><span class="classificationBox classificationEm">Emergency</span></td>
+                            <td>None Known</td>
+                        </tr>
+                        <tr class="clickRowSelection" onclick="openChartMockup('Jack Doe (MRN-1003)')">
+                            <td><strong>MRN-1003</strong></td>
+                            <td>Jack</td>
+                            <td>Doe</td>
+                            <td>02/14/2018</td>
+                            <td>(518) 555-0164</td>
+                            <td>123 Rue des Miracles, Port-au-Prince, Haiti 12345</td>
+                            <td><span class="classificationBox classificationPed">School Screening</span></td>
+                            <td>None Known</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="patientChartSection">
+                <div class="section">
+                    <div class="sectionHeader">
+                        <div class="chartPatientLabels">
+                            <h3 id="chartPatientHeading" class="sectionLabel">Jane Doe (MRN-1001)</h3>
+                            <span id="chartCategoryBadge"><span class="classificationBox classificationGen">Follow Ups (FU)</span></span>
+                        </div>
+                        <div class="buttonFunc">
+                            <a href="examination.html" class="button buttonFunc">Open in Examination</a>
+                            <a href="checkin.html" class="button buttonFunc greenButton">Schedule Follow-Up</a>
+                            <button type="button" class="button buttonFunc grayButton" onclick="closeChartMockup()">Close Chart</button>
+                        </div>
+                    </div>
+
+                    <div id="chartDemographicsGrid" class="demographicsSummary">
+                        <div class="demographicsBoxes">
+                            <div class="demographicsLabelText">Full Name</div>
+                            <div class="demographicsNumVal">Jane Doe</div>
+                        </div>
+                        <div class="demographicsBoxes">
+                            <div class="demographicsLabelText">MRN</div>
+                            <div class="demographicsNumVal">MRN-1001</div>
+                        </div>
+                        <div class="demographicsBoxes">
+                            <div class="demographicsLabelText">Date of Birth</div>
+                            <div class="demographicsNumVal">04/12/1988</div>
+                        </div>
+                        <div class="demographicsBoxes">
+                            <div class="demographicsLabelText">Phone Number</div>
+                            <div class="demographicsNumVal">(518) 555-0142</div>
+                        </div>
+                        <div class="demographicsBoxes demographicsExpanded">
+                            <div class="demographicsLabelText">Address</div>
+                            <div class="demographicsNumVal">121 Rue des Miracles, Port-au-Prince, Haiti 12345</div>
+                        </div>
+                        <div class="demographicsBoxes">
+                            <div class="demographicsLabelText">Allergies</div>
+                            <div class="demographicsNumVal allergyText">Penicillin, Sulfas</div>
+                        </div>
+                        <div class="demographicsBoxes">
+                            <div class="demographicsLabelText">Primary Provider</div>
+                            <div class="demographicsNumVal">Anshu Chandra</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="sectionHeader">
+                        <h3 class="sectionLabel">Past Appointments</h3>
+                        <span class="hintText">Click any past appointment to view the tests performed</span>
+                    </div>
+
+                    <table class="futureApptTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Classification</th>
+                                <th>Provider</th>
+                                <th>School &amp; Grade</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pastAppointmentsBody">
+                            <tr class="clickRowSelection selectedAppointment" onclick="openTestsMockup('2026-11-28 (09:00 AM)')">
+                                <td><strong>2026-11-28</strong></td>
+                                <td>09:00 AM</td>
+                                <td><span class="classificationBox classificationGen">Follow Ups (FU)</span></td>
+                                <td>Anshu Chandra</td>
+                                <td>—</td>
+                                <td>Checked In</td>
+                            </tr>
+                            <tr class="clickRowSelection" onclick="openTestsMockup('2026-10-14 (09:30 AM)')">
+                                <td><strong>2026-10-14</strong></td>
+                                <td>09:30 AM</td>
+                                <td><span class="classificationBox classificationGen">New Patient</span></td>
+                                <td>Johanna Smith</td>
+                                <td>—</td>
+                                <td>Completed</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div id="appointmentTestsPanel" class="detailsPanel">
+                        <div class="detailsPanelHeader">
+                            <div>
+                                <strong id="testPanelHeading" class="detailsPanelLabel">Tests Performed — 2026-11-28 (09:00 AM)</strong>
+                                <span class="detailsPanelBubble"><span class="classificationBox classificationGen">Follow Ups (FU)</span></span>
+                            </div>
+                            <span class="detailsPanelProvider"><strong>Provider:</strong> Anshu Chandra</span>
+                        </div>
+
+                        <div class="detailsPanelMetrics">
+                            <div class="demographicsBoxes">
+                                <div class="demographicsLabelText">OD Uncorrected / Corrected VA</div>
+                                <div class="demographicsNumVal">20/50 / 20/20</div>
+                            </div>
+                            <div class="demographicsBoxes">
+                                <div class="demographicsLabelText">OS Uncorrected / Corrected VA</div>
+                                <div class="demographicsNumVal">20/40 / 20/20</div>
+                            </div>
+                            <div class="demographicsBoxes">
+                                <div class="demographicsLabelText">OD IOP (mmHg)</div>
+                                <div class="demographicsNumVal">15</div>
+                            </div>
+                            <div class="demographicsBoxes">
+                                <div class="demographicsLabelText">OS IOP (mmHg)</div>
+                                <div class="demographicsNumVal">15</div>
+                            </div>
+                        </div>
+
+                        <table class="futureApptTable">
+                            <thead>
+                                <tr>
+                                    <th>Eye</th>
+                                    <th>Sphere</th>
+                                    <th>Cylinder</th>
+                                    <th>Axis</th>
+                                    <th>Add</th>
+                                    <th>Prism / Base</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>OD (Right)</strong></td>
+                                    <td>-1.50</td>
+                                    <td>-0.50</td>
+                                    <td>180</td>
+                                    <td>+0.00</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>OS (Left)</strong></td>
+                                    <td>-1.25</td>
+                                    <td>-0.25</td>
+                                    <td>095</td>
+                                    <td>+0.00</td>
+                                    <td>None</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="examNotesBoxes">
+                            <div class="demographicsBoxes">
+                                <div class="demographicsLabelText">Chief Complaint</div>
+                                <div class="demographicsNumVal noteBox">Follow-up glasses check; comfortable reading and distance clarity.</div>
+                            </div>
+                            <div class="demographicsBoxes">
+                                <div class="demographicsLabelText">Ocular &amp; Systemic History</div>
+                                <div class="demographicsNumVal noteBox">Wearing new spectacles full-time without headaches.</div>
+                            </div>
+                            <div class="demographicsBoxes">
+                                <div class="demographicsLabelText">Anterior Segment / Slit Lamp</div>
+                                <div class="demographicsNumVal noteBox">Quiet conjunctiva, tear breakup time 11 sec OU.</div>
+                            </div>
+                            <div class="demographicsBoxes">
+                                <div class="demographicsLabelText">Posterior Segment / Fundus / ROP</div>
+                                <div class="demographicsNumVal noteBox">Stable optic nerve heads and macula OU.</div>
+                            </div>
+                            <div class="demographicsBoxes">
+                                <div class="demographicsLabelText">Diagnosis / Clinical Impression</div>
+                                <div class="demographicsNumVal">Myopia with Astigmatism OU — Stable</div>
+                            </div>
+                            <div class="demographicsBoxes">
+                                <div class="demographicsLabelText">Treatment Plan &amp; Follow-Up</div>
+                                <div class="demographicsNumVal noteBox">Continue current spectacle correction; routine annual exam.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <script>
+            // Simple mockup open/close helpers for patient chart and exam panel
+            function openChartMockup(label) {
+                document.getElementById("chartPatientHeading").textContent = label;
+                document.getElementById("patientChartSection").classList.remove("chartHidden");
+                document.getElementById("appointmentTestsPanel").classList.remove("chartHidden");
+            }
+
+            function closeChartMockup() {
+                document.getElementById("patientChartSection").classList.add("chartHidden");
+                document.getElementById("appointmentTestsPanel").classList.add("chartHidden");
+            }
+
+            function openTestsMockup(visitLabel) {
+                document.getElementById("testPanelHeading").textContent = "Tests Performed — " + visitLabel;
+                document.getElementById("appointmentTestsPanel").classList.remove("chartHidden");
+            }
+        </script>
+    </body>
+</html>
