@@ -1,0 +1,1333 @@
+/*Dashboard Styling*/
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.navigationBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.navigationBarLSide {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.titleEHR {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.navTabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+.navTabs a {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+.navTabs a:hover {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.navTabs a.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.navigationBarRSide {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+
+.navBarInfoGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.navBarInfoGroup label {
+    font-size: 0.67rem;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.navBarInfoGroup select,
+.navBarInfoGroup input {
+    padding: 4px 7px;
+    font-size: 0.76rem;
+    border-radius: 4px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #f8fafc;
+}
+
+.signinWho {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #e2e8f0;
+    white-space: nowrap;
+}
+
+main.mainScreenBody {
+    width: 100%;
+    padding: 12px 16px;
+}
+
+.section {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.sectionLabel {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.button {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.buttonFunc {
+    padding: 3px 7px;
+    font-size: 0.72rem;
+}
+
+.greenButton {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+.greenButton:hover {
+    background: #15803d;
+}
+
+.grayButton {
+    background: #334155;
+    color: #f8fafc;
+}
+
+.grayButton:hover {
+    background: #475569;
+}
+
+.countsAndQueue {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+    margin-bottom: 14px;
+}
+
+.countsStack {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.countBlock {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+.countBlock.emBlock {
+    border-color: #fca5a5;
+    background: #fef2f2;
+}
+
+.countBlockLabel {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 2px;
+}
+
+.countBlock.emBlock .countBlockLabel {
+    color: #991b1b;
+}
+
+.countBlockVal {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.15;
+}
+
+.countBlock.emBlock .countBlockVal {
+    color: #991b1b;
+}
+
+.filterBar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.genBubbleGrouping label {
+    display: block;
+    font-size: 0.75rem;
+    margin-bottom: 2px;
+}
+
+.genBubbleGrouping select,
+.genBubbleGrouping input {
+    width: 100%;
+    padding: 5px 7px;
+    font-size: 0.8rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+}
+
+.queueTableScroll {
+    max-height: 145px;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+}
+
+.queueTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.queueTable th,
+.queueTable td {
+    padding: 5px 7px;
+    font-size: 0.76rem;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.queueTable th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #f8fafc;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.queueTable tbody tr {
+    cursor: pointer;
+}
+
+.queueTable tbody tr:hover {
+    background: #f8fafc;
+}
+
+.classificationBox {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.69rem;
+    font-weight: 700;
+}
+
+.classificationGen {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.classificationPed {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.classificationEm {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.patientStatus {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 0.69rem;
+    font-weight: 700;
+}
+
+.patientStatus.waiting {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.patientStatus.checkedIn {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.patientStatus.inExam {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.patientStatus.completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.patientStatus.no-show {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.timetableScroll {
+    width: 100%;
+    max-height: 460px;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+}
+
+.timetable {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.timetable thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.timetable th,
+.timetable td {
+    border: 1px solid #cbd5e1;
+    padding: 4px;
+    font-size: 0.7rem;
+    vertical-align: middle;
+    text-align: center;
+    overflow: hidden;
+}
+
+.timetable tbody td {
+    height: 44px;
+}
+
+.timetable th {
+    background: #f8fafc;
+    font-weight: 700;
+    color: #1e293b;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.timetable th.timetableHeaders,
+.timetable td.timetableCell {
+    width: 56px;
+    background: #f8fafc;
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 0.72rem;
+}
+
+.timetable th.providerStatusCell {
+    font-size: 0.65rem;
+    color: #64748b;
+}
+
+.providerStatRow th,
+.providerStatRow td {
+    padding: 4px 2px;
+    background: #f8fafc;
+    height: auto;
+}
+
+.appointmentBubble {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    min-height: 36px;
+    padding: 4px 6px;
+    margin-bottom: 3px;
+    border-radius: 10px;
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    color: #1e3a8a;
+    cursor: pointer;
+    text-align: left;
+    line-height: 1.2;
+}
+
+.appointmentBubble:last-child {
+    margin-bottom: 0;
+}
+
+.appointmentBubble:hover {
+    background: #dbeafe;
+}
+
+.appointmentBubble.emergency {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #991b1b;
+}
+
+.appointmentBubble.emergency:hover {
+    background: #fee2e2;
+}
+
+.appointmentBubbleName {
+    font-weight: 700;
+    font-size: 0.69rem;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.appointmentBubbleDescrip {
+    font-size: 0.61rem;
+    display: block;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.openSlot {
+    color: #94a3b8;
+    font-style: italic;
+    background: #ffffff;
+}
+
+.providerStatus {
+    display: inline-block;
+    padding: 2px 5px;
+    border-radius: 999px;
+    font-size: 0.63rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+
+.providerStatus.in {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+}
+
+.providerStatus.out {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #fca5a5;
+}
+
+/*Check-In Styling*/
+.scenarioCheckIns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.scenarioButton {
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    cursor: pointer;
+}
+
+.scenarioButton:hover {
+    background: #e0f2fe;
+    border-color: #7dd3fc;
+}
+
+.scenarioButton.active {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #0284c7;
+}
+
+.scenarioButton.active .scenario-sub {
+    color: #e0f2fe;
+}
+
+.scenarioLabel {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 3px;
+}
+
+.scenario-sub {
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.choiceDemographics {
+    display: inline-flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.choiceDemographicsBut {
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.choiceDemographicsBut:hover {
+    background: #e2e8f0;
+}
+
+.choiceDemographicsBut.active {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #0284c7;
+}
+
+.staff-roster-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.providerInOfficeBox {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.providerInOfficeBox.ooo {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #991b1b;
+    text-decoration: line-through;
+}
+
+.queueBox {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    align-items: end;
+    margin-top: 12px;
+}
+
+.ticketIssueQueue {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ticket-banner {
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    color: #065f46;
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+.match-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.responseGroup {
+    margin-bottom: 10px;
+}
+
+.responseGroup label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #334155;
+}
+
+.responseGroup input,
+.responseGroup select {
+    width: 100%;
+    padding: 6px 8px;
+    font-size: 0.85rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.chunkResponse2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.chunkResponse3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.chunkResponse4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+}
+
+.demographicsSection {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.secondaryLabel {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.noMarginBot {
+    margin-bottom: 0;
+}
+
+.sectionHeadingResponse {
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.sectionHeadingProviderStatus {
+    margin-top: 12px;
+    margin-bottom: 8px;
+}
+
+.status-msg-text {
+    font-size: 0.85rem;
+    color: #047857;
+    margin-top: 8px;
+}
+
+.isHiddenView {
+    display: none;
+}
+
+.futureApptTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.futureApptTable th,
+.futureApptTable td {
+    padding: 7px 9px;
+    font-size: 0.8rem;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+.futureApptTable th {
+    background: #f8fafc;
+    font-weight: 700;
+    color: #1e293b;
+}
+.seen-today-tag {
+    font-size: 0.72rem;
+    color: #b45309;
+}
+
+.empty-lookup-msg {
+    font-size: 0.84rem;
+    color: #64748b;
+}
+
+.match-card-address {
+    font-size: 0.8rem;
+    color: #475569;
+}
+
+.empty-table-cell {
+    text-align: center;
+    color: #64748b;
+}
+
+/*Database/Chart Styling*/
+.buttonFunc {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.searchOptions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.searchFilters {
+    margin-bottom: 12px;
+}
+
+.chartPatientLabels {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.hintText {
+    font-size: 0.82rem;
+    color: #64748b;
+}
+
+.chartHidden {
+    display: none;
+}
+
+.demographicsSummary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.demographicsBoxes {
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.demographicsExpanded {
+    grid-column: span 2;
+}
+
+.demographicsLabelText {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: #64748b;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.demographicsNumVal {
+    font-size: 0.9rem;
+    color: #0f172a;
+}
+
+.noteBox {
+    font-weight: 400;
+}
+
+.allergyText {
+    color: #b91c1c;
+}
+
+.selectedRow {
+    background: #e0f2fe;
+}
+
+.selectedAppointment {
+    background: #ecfdf5;
+}
+
+.empty-search-cell {
+    text-align: center;
+    color: #64748b;
+    padding: 16px;
+}
+
+.empty-appts-cell {
+    text-align: center;
+    color: #64748b;
+    padding: 14px;
+}
+
+.detailsPanel {
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+}
+
+.detailsPanelHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.detailsPanelLabel {
+    font-size: 1rem;
+}
+
+.detailsPanelBubble {
+    margin-left: 8px;
+}
+
+.detailsPanelProvider {
+    font-size: 0.84rem;
+    color: #334155;
+}
+
+.empty-test-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.empty-test-msg {
+    margin: 8px 0 0;
+    color: #475569;
+    font-size: 0.88rem;
+}
+
+.detailsPanelMetrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.examNotesBoxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+/*Examination Styling*/
+.exam-page-body {
+    display: block;
+    margin: 0;
+    padding: 0;
+    background: #f1f5f9;
+}
+
+.spaceBetween {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.noMarginHead {
+    margin: 0;
+}
+
+.noMarginBot {
+    margin-bottom: 0;
+}
+
+.schoolClassSpacing {
+    margin-top: 8px;
+    gap: 8px;
+}
+
+.examButtonAct {
+    margin-bottom: 8px;
+}
+
+.narrow-input {
+    max-width: 260px;
+}
+
+.full-span-2 {
+    grid-column: span 2;
+}
+
+.patientListSection {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    align-items: end;
+    margin-bottom: 8px;
+}
+
+.examTabsBar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+    padding: 8px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.examTabsBut {
+    padding: 6px 11px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.examTabsBut:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.examTabsBut.active {
+    background: #1e3a8a;
+    color: #ffffff;
+    border-color: #1e3a8a;
+}
+
+.tab-nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.tab-footer-left,
+.tab-footer-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.save-status-msg {
+    font-size: 0.85rem;
+    color: #047857;
+    font-weight: 600;
+    margin-left: 6px;
+}
+
+.sectionSubLable {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 10px 0 6px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.panelGrid,
+.responseGrouping6 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.chunkResponse2-compact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.chunkResponse3-compact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.chunkResponse4-compact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.responseGrouping5 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.responseGrouping8 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.genBubbleGrouping {
+    margin-bottom: 6px;
+}
+
+.genBubbleGrouping label {
+    display: block;
+    font-size: 0.75rem;
+    margin-bottom: 2px;
+}
+
+.genBubbleGrouping input,
+.genBubbleGrouping select,
+.genBubbleGrouping textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 4px 6px;
+    font-size: 0.8rem;
+}
+
+.tableScrolling {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 8px;
+}
+
+.examTableCompacted {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+}
+
+.examTableCompacted.wideTable {
+    min-width: 1250px;
+    margin-bottom: 0;
+}
+
+.examTableCompacted th,
+.examTableCompacted td {
+    text-align: center;
+    padding: 4px 5px;
+    font-size: 0.76rem;
+    border: 1px solid #cbd5e1;
+    vertical-align: middle;
+}
+
+.examTableCompacted th {
+    background: #f8fafc;
+}
+
+.examTableCompacted th.columnLWide,
+.examTableCompacted td.Lcell {
+    text-align: left;
+}
+
+.examTableCompacted th.columnLWide {
+    width: 31%;
+}
+
+.examTableCompacted th.quarterColumn {
+    width: 23%;
+}
+
+.examTableCompacted th.columnRefDX {
+    width: 24%;
+}
+
+.examTableCompacted th.columnPlan {
+    width: 17%;
+}
+
+.examTableCompacted th.columnLunetteVendre {
+    width: 15%;
+}
+
+.examTableCompacted th.columnGen {
+    width: 10%;
+}
+
+.examTableCompacted th.columnFinals {
+    width: 9%;
+}
+
+.examTableCompacted input,
+.examTableCompacted select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 3px 5px;
+    font-size: 0.76rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    background: #ffffff;
+}
+
+.examTableCompacted select {
+    text-align: left;
+}
+
+.examTableCompacted input {
+    text-align: center;
+}
+
+.stackOptions {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 105px;
+}
+
+.stackOptions select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2px 4px;
+    font-size: 0.72rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 3px;
+    background: #ffffff;
+    text-align: left;
+}
+
+.eyeTestBox {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.eyePairsBox {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 6px 8px;
+    background: #ffffff;
+}
+
+.eyePairsLabel {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 5px;
+}
+
+.eyePairschunkResponse2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 6px;
+}
+
+.cellName {
+    background: #f1f5f9;
+    color: #94a3b8;
+    font-size: 0.72rem;
+}
+
+.labTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+}
+
+.labTable th,
+.labTable td {
+    text-align: left;
+    padding: 4px 6px;
+    font-size: 0.78rem;
+    border: 1px solid #cbd5e1;
+}
+
+.labTable th {
+    background: #f8fafc;
+}
+
+.labTable input,
+.labTable select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 3px 5px;
+    font-size: 0.78rem;
+}
+
+.responseOptions {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #334155;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+.subSectionBox {
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 8px 10px;
+    background: #f8fafc;
+    margin-bottom: 8px;
+}
+
+.subSectionLabel {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.pastExamItems {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 6px 10px;
+    background: #f8fafc;
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+}
+
+.examHiddenView {
+    display: none;
+}
+/*Index portion Styling*/
+body.loginPage {
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+}
+
+.loginPageBox {
+    width: 100%;
+    max-width: 480px;
+    padding: 36px 32px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+    text-align: center;
+}
+
+.loginPageBox h1 {
+    margin: 0 0 24px;
+    font-size: 1.9rem;
+    color: #0f172a;
+}
+
+.loginPageBox .button {
+    padding: 12px 18px;
+    font-size: 1rem;
+}
+
+.loginPageBox form {
+    text-align: left;
+}
+
+.loginPageBox .responseGroup {
+    margin-bottom: 16px;
+}
+
+.loginPageBox .responseGroup label {
+    font-size: 0.92rem;
+    margin-bottom: 6px;
+}
+
+.loginPageBox .responseGroup input {
+    padding: 10px 12px;
+    font-size: 0.95rem;
+}
+
+.loginPageErr {
+    display: none;
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border-radius: 5px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.isHiddenView {
+    display: none;
+}
+.isHidden {
+    display: none !important;
+}
